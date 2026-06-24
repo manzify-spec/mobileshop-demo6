@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>VOLT — Mobiles & Gadgets | MG Road, Kochi</title>
+<meta name="description" content="VOLT is Kochi's friendly mobile & gadget store on MG Road. Genuine phones with bills & warranty, best exchange value, easy EMI guidance, and walk-in repairs. Come in, hold it, buy it." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --ink:#15101F;
+    --ink-soft:#56506A;
+    --canvas:#FAF9FF;
+    --surface:#FFFFFF;
+    --violet:#7B2FF7;
+    --coral:#FF5A3C;
+    --cyan:#06CFE0;
+    --sun:#FFC93C;
+    --grad:linear-gradient(102deg,#7B2FF7 0%,#C03BE0 42%,#FF5A3C 100%);
+    --line:rgba(21,16,31,.10);
+    --shadow:0 20px 50px -24px rgba(21,16,31,.40);
+    --radius:22px;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Manrope",system-ui,sans-serif;
+    color:var(--ink);
+    background:var(--canvas);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  ::selection{background:var(--violet);color:#fff}
+  :focus-visible{outline:3px solid var(--cyan);outline-offset:3px;border-radius:6px}
+
+  .wrap{width:min(1180px,92vw);margin-inline:auto}
+  .display{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;line-height:.98;letter-spacing:-.02em}
+  .mono{font-family:"Space Mono",monospace;letter-spacing:.04em}
+  .eyebrow{
+    font-family:"Space Mono",monospace;font-size:.72rem;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--violet);font-weight:700;
+  }
+  .grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+  /* ---------- NAV ---------- */
+  header.nav{
+    position:sticky;top:0;z-index:50;
+    backdrop-filter:saturate(160%) blur(14px);
+    background:rgba(250,249,255,.78);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:70px}
+  .brand{display:flex;align-items:center;gap:.6rem;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.35rem;letter-spacing:-.02em}
+  .brand .bolt{
+    width:34px;height:34px;border-radius:10px;background:var(--grad);
+    display:grid;place-items:center;color:#fff;box-shadow:0 6px 18px -6px var(--violet);
+    font-size:1.1rem;
+  }
+  .brand small{font-family:"Space Mono",monospace;font-size:.6rem;letter-spacing:.18em;color:var(--ink-soft);display:block;font-weight:700}
+  .nav-links{display:flex;align-items:center;gap:2rem}
+  .nav-links a{font-weight:600;font-size:.95rem;color:var(--ink-soft);transition:color .2s}
+  .nav-links a:hover{color:var(--ink)}
+  .btn{
+    display:inline-flex;align-items:center;gap:.5rem;font-weight:700;font-size:.92rem;
+    padding:.7rem 1.2rem;border-radius:999px;border:none;cursor:pointer;transition:transform .15s ease, box-shadow .2s ease;
+  }
+  .btn-grad{background:var(--grad);color:#fff;box-shadow:0 12px 26px -12px var(--violet)}
+  .btn-grad:hover{transform:translateY(-2px);box-shadow:0 16px 30px -12px var(--violet)}
+  .btn-wa{background:#1FB155;color:#fff;box-shadow:0 12px 26px -12px #1FB155}
+  .btn-wa:hover{transform:translateY(-2px)}
+  .btn-ghost{background:var(--surface);border:1px solid var(--line);color:var(--ink)}
+  .btn-ghost:hover{transform:translateY(-2px)}
+  .nav-toggle{display:none;background:none;border:1px solid var(--line);border-radius:10px;padding:.5rem .6rem;cursor:pointer}
+  .nav-toggle span{display:block;width:20px;height:2px;background:var(--ink);margin:4px 0}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;padding:clamp(2.5rem,6vw,5rem) 0 0;overflow:hidden}
+  .hero::before{
+    content:"";position:absolute;inset:-20% -10% auto -10%;height:520px;z-index:-1;
+    background:
+      radial-gradient(50% 60% at 18% 10%, rgba(123,47,247,.18), transparent 70%),
+      radial-gradient(45% 55% at 90% 0%, rgba(255,90,60,.16), transparent 70%),
+      radial-gradient(40% 50% at 60% 30%, rgba(6,207,224,.12), transparent 70%);
+    filter:blur(10px);
+  }
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center}
+  .hero h1{font-size:clamp(2.6rem,6.4vw,5rem);margin:.9rem 0 1.1rem}
+  .hero h1 .line2{display:inline-block}
+  .hero p.lead{font-size:clamp(1.02rem,1.6vw,1.18rem);color:var(--ink-soft);max-width:42ch;margin-bottom:1.6rem}
+  .hero-cta{display:flex;gap:.8rem;flex-wrap:wrap}
+  .hero-cta .btn{padding:.85rem 1.4rem;font-size:1rem}
+  .trust-row{display:flex;gap:1.8rem;margin-top:2.2rem;flex-wrap:wrap}
+  .trust-row .t{display:flex;flex-direction:column}
+  .trust-row .t b{font-family:"Bricolage Grotesque",sans-serif;font-size:1.7rem;line-height:1}
+  .trust-row .t span{font-size:.78rem;color:var(--ink-soft);font-weight:600;margin-top:.25rem}
+
+  .hero-media{position:relative}
+  .hero-photo{
+    border-radius:28px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);
+    aspect-ratio:4/5;background:var(--grad);
+  }
+  .hero-photo img{width:100%;height:100%;object-fit:cover}
+  .float-chip{
+    position:absolute;background:var(--surface);border:1px solid var(--line);
+    border-radius:16px;padding:.7rem .95rem;box-shadow:var(--shadow);
+    display:flex;align-items:center;gap:.6rem;font-weight:700;font-size:.85rem;
+  }
+  .float-chip .dot{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#fff;font-size:1.05rem}
+  .float-chip small{display:block;font-weight:600;color:var(--ink-soft);font-size:.7rem}
+  .chip-a{top:14%;left:-22px}
+  .chip-a .dot{background:var(--violet)}
+  .chip-b{bottom:9%;right:-18px}
+  .chip-b .dot{background:var(--coral)}
+
+  /* ---------- LED TICKER (signature) ---------- */
+  .ticker{
+    margin-top:clamp(2.2rem,5vw,3.4rem);
+    background:#100B1C;color:#fff;overflow:hidden;position:relative;
+    border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  .ticker::before,.ticker::after{
+    content:"";position:absolute;top:0;bottom:0;width:80px;z-index:2;pointer-events:none;
+  }
+  .ticker::before{left:0;background:linear-gradient(90deg,#100B1C,transparent)}
+  .ticker::after{right:0;background:linear-gradient(270deg,#100B1C,transparent)}
+  .ticker-track{
+    display:flex;gap:0;width:max-content;
+    animation:scroll 26s linear infinite;
+    /* dot-matrix LED feel */
+    background-image:radial-gradient(rgba(255,255,255,.05) 1px, transparent 1px);
+    background-size:6px 6px;
+  }
+  .ticker:hover .ticker-track{animation-play-state:paused}
+  .ticker-track span{
+    font-family:"Space Mono",monospace;font-weight:700;text-transform:uppercase;
+    letter-spacing:.16em;font-size:.92rem;padding:.95rem 1.6rem;white-space:nowrap;
+    display:inline-flex;align-items:center;gap:1.6rem;color:#FFE9B0;
+  }
+  .ticker-track span i{color:var(--cyan);font-style:normal}
+  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* ---------- SECTION SHELL ---------- */
+  section.block{padding:clamp(3.4rem,7vw,5.5rem) 0}
+  .head{max-width:60ch;margin-bottom:2.4rem}
+  .head h2{font-size:clamp(1.9rem,4vw,2.9rem);margin:.7rem 0 .6rem}
+  .head p{color:var(--ink-soft);font-size:1.05rem}
+
+  /* ---------- WHY / HIGHLIGHTS ---------- */
+  .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:1.5rem;transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+  .card .ic{
+    width:48px;height:48px;border-radius:14px;display:grid;place-items:center;
+    font-size:1.4rem;color:#fff;margin-bottom:1rem;
+  }
+  .card h3{font-family:"Bricolage Grotesque",sans-serif;font-size:1.18rem;margin-bottom:.4rem;font-weight:700}
+  .card p{color:var(--ink-soft);font-size:.94rem}
+
+  /* ---------- BRANDS ---------- */
+  .brands{background:#100B1C;color:#fff;border-radius:var(--radius);padding:clamp(1.8rem,4vw,2.6rem);box-shadow:var(--shadow)}
+  .brands .eyebrow{color:var(--cyan)}
+  .brands h3{font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(1.3rem,2.6vw,1.7rem);margin:.5rem 0 1.4rem;font-weight:700}
+  .brand-wall{display:flex;flex-wrap:wrap;gap:.7rem}
+  .brand-wall span{
+    font-family:"Space Mono",monospace;font-weight:700;font-size:.9rem;letter-spacing:.04em;
+    border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:.5rem 1rem;
+    color:#EDE7FF;transition:background .2s,border-color .2s;
+  }
+  .brand-wall span:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.4)}
+
+  /* ---------- GALLERY ---------- */
+  .tabs{display:inline-flex;gap:.4rem;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:.35rem;margin-bottom:1.8rem}
+  .tab{border:none;background:none;cursor:pointer;font-weight:700;font-size:.9rem;padding:.55rem 1.1rem;border-radius:999px;color:var(--ink-soft);transition:.2s}
+  .tab.active{background:var(--ink);color:#fff}
+  .gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:200px;gap:.9rem}
+  .g-item{position:relative;overflow:hidden;border-radius:18px;border:1px solid var(--line);background:var(--grad);cursor:pointer}
+  .g-item img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+  .g-item:hover img{transform:scale(1.07)}
+  .g-item .cap{
+    position:absolute;left:0;right:0;bottom:0;padding:.9rem;color:#fff;font-weight:700;font-size:.86rem;
+    background:linear-gradient(transparent,rgba(16,11,28,.78));display:flex;align-items:center;gap:.4rem;
+  }
+  .g-item .cap .pill{font-family:"Space Mono",monospace;font-size:.6rem;letter-spacing:.12em;background:rgba(255,255,255,.22);padding:.15rem .5rem;border-radius:999px;text-transform:uppercase}
+  .g-wide{grid-column:span 2}
+  .g-tall{grid-row:span 2}
+  .g-item[data-cat]{display:none}
+  .g-item.show{display:block}
+
+  /* ---------- SERVICES ---------- */
+  .serv-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.1rem}
+  .serv{display:flex;gap:1rem;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem}
+  .serv .num{font-family:"Space Mono",monospace;font-weight:700;color:var(--violet);font-size:.9rem;padding-top:.2rem}
+  .serv h3{font-family:"Bricolage Grotesque",sans-serif;font-size:1.12rem;font-weight:700;margin-bottom:.3rem}
+  .serv p{color:var(--ink-soft);font-size:.92rem}
+
+  /* ---------- VISIT ---------- */
+  .visit-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:1.6rem;align-items:stretch}
+  .visit-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(1.6rem,3vw,2.2rem)}
+  .visit-card h2{font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(1.7rem,3.4vw,2.4rem);font-weight:800;margin:.6rem 0 1.2rem;letter-spacing:-.02em}
+  .info-row{display:flex;gap:.9rem;padding:.95rem 0;border-top:1px solid var(--line)}
+  .info-row:first-of-type{border-top:none}
+  .info-row .ic{width:40px;height:40px;flex:none;border-radius:12px;display:grid;place-items:center;color:#fff;font-size:1.1rem}
+  .info-row b{display:block;font-size:.95rem}
+  .info-row span{color:var(--ink-soft);font-size:.9rem}
+  .hours{font-family:"Space Mono",monospace;font-size:.82rem;color:var(--ink-soft)}
+  .visit-actions{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.4rem}
+  .map-card{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);min-height:420px;position:relative}
+  .map-card iframe{width:100%;height:100%;border:0;display:block;min-height:420px}
+
+  /* ---------- SOCIAL CTA ---------- */
+  .social{
+    margin-top:1.6rem;background:var(--grad);border-radius:var(--radius);
+    padding:clamp(1.8rem,4vw,2.6rem);color:#fff;display:flex;align-items:center;
+    justify-content:space-between;gap:1.4rem;flex-wrap:wrap;box-shadow:var(--shadow);
+  }
+  .social h3{font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(1.4rem,3vw,2rem);font-weight:800;letter-spacing:-.02em}
+  .social p{opacity:.92;font-size:.98rem}
+  .social-links{display:flex;gap:.6rem;flex-wrap:wrap}
+  .social-links a{
+    width:48px;height:48px;border-radius:14px;display:grid;place-items:center;
+    background:rgba(255,255,255,.18);color:#fff;font-weight:700;font-size:1.05rem;
+    transition:transform .15s ease, background .2s ease;backdrop-filter:blur(4px);
+  }
+  .social-links a:hover{transform:translateY(-3px);background:rgba(255,255,255,.34)}
+  .social-links a svg{width:22px;height:22px;fill:currentColor}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:#0C0815;color:#fff;padding:clamp(3rem,6vw,4rem) 0 2rem;margin-top:clamp(3rem,6vw,5rem)}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem}
+  footer .brand{color:#fff;margin-bottom:1rem}
+  footer p.about{color:rgba(255,255,255,.6);font-size:.92rem;max-width:38ch}
+  .foot-col h4{font-family:"Space Mono",monospace;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan);margin-bottom:1rem}
+  .foot-col a,.foot-col p{display:block;color:rgba(255,255,255,.72);font-size:.92rem;margin-bottom:.6rem;transition:color .2s}
+  .foot-col a:hover{color:#fff}
+  .credit{
+    margin-top:2.6rem;padding-top:1.6rem;border-top:1px solid rgba(255,255,255,.12);
+    display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+    color:rgba(255,255,255,.55);font-size:.85rem;
+  }
+  .credit a{color:#fff;font-weight:700}
+  .credit .by{display:flex;align-items:center;gap:.5rem}
+  .credit .by .spark{width:22px;height:22px;border-radius:7px;background:var(--grad);display:grid;place-items:center;font-size:.8rem}
+
+  /* ---------- FLOATING WHATSAPP ---------- */
+  .wa-float{
+    position:fixed;right:20px;bottom:20px;z-index:60;
+    width:60px;height:60px;border-radius:50%;background:#1FB155;color:#fff;
+    display:grid;place-items:center;box-shadow:0 14px 30px -8px rgba(31,177,85,.7);
+    transition:transform .15s ease;
+  }
+  .wa-float:hover{transform:scale(1.08)}
+  .wa-float svg{width:32px;height:32px;fill:#fff}
+  .wa-float::after{
+    content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #1FB155;
+    animation:pulse 2.2s ease-out infinite;
+  }
+  @keyframes pulse{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.6);opacity:0}}
+
+  /* ---------- REVEAL ---------- */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease, transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media(max-width:960px){
+    .hero-grid{grid-template-columns:1fr}
+    .hero-media{max-width:430px;margin-inline:auto}
+    .why-grid{grid-template-columns:1fr 1fr}
+    .gallery-grid{grid-template-columns:repeat(2,1fr)}
+    .visit-grid{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:1fr 1fr}
+  }
+  @media(max-width:640px){
+    .nav-links{
+      display:none;position:absolute;top:70px;left:0;right:0;flex-direction:column;gap:0;
+      background:var(--surface);border-bottom:1px solid var(--line);padding:.5rem 0;
+    }
+    .nav-links.open{display:flex}
+    .nav-links a{padding:.9rem 6vw;width:100%;border-top:1px solid var(--line)}
+    .nav-links .btn{margin:.6rem 6vw;justify-content:center}
+    .nav-toggle{display:block}
+    .why-grid{grid-template-columns:1fr}
+    .serv-grid{grid-template-columns:1fr}
+    .gallery-grid{grid-template-columns:1fr;grid-auto-rows:220px}
+    .g-wide{grid-column:span 1}
+    .g-tall{grid-row:span 1}
+    .float-chip{transform:scale(.85)}
+    .chip-a{left:-8px}.chip-b{right:-6px}
+    .social{flex-direction:column;align-items:flex-start}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .ticker-track{animation:none}
+    .wa-float::after{animation:none}
+    .reveal{transition:none;opacity:1;transform:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav" id="top">
+  <div class="wrap nav-in">
+    <a href="#top" class="brand" aria-label="VOLT Mobiles home">
+      <span class="bolt">⚡</span>
+      <span>VOLT<small>MOBILES &amp; GADGETS</small></span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#why">Why VOLT</a>
+      <a href="#gallery">Store</a>
+      <a href="#services">Services</a>
+      <a href="#visit">Visit us</a>
+      <a class="btn btn-grad" href="https://wa.me/919847012345?text=Hi%20VOLT%2C%20I%27d%20like%20to%20know%20more" target="_blank" rel="noopener">Chat on WhatsApp</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="wrap hero-grid">
+    <div class="hero-copy reveal">
+      <span class="eyebrow">MG Road · Kochi · Since 2009</span>
+      <h1 class="display">Hold it. Try it.<br><span class="line2 grad-text">Then take it home.</span></h1>
+      <p class="lead">VOLT is Kochi's friendly neighbourhood mobile &amp; gadget store. No carts, no waiting for delivery — walk in, hold the phone in your hand, and our team helps you choose the right one. Genuine stock, proper bills, real warranty.</p>
+      <div class="hero-cta">
+        <a class="btn btn-wa" href="https://wa.me/919847012345?text=Hi%20VOLT%2C%20I%27d%20like%20to%20know%20more" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 0 1 8.413 3.488 11.824 11.824 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 0 0 1.51 5.26l-.999 3.648 3.978-1.607z"/></svg>
+          Message us
+        </a>
+        <a class="btn btn-ghost" href="#visit">Get directions</a>
+      </div>
+      <div class="trust-row">
+        <div class="t"><b>15+</b><span>Years on MG Road</span></div>
+        <div class="t"><b>40k+</b><span>Happy customers</span></div>
+        <div class="t"><b>4.8★</b><span>Google rating</span></div>
+      </div>
+    </div>
+    <div class="hero-media reveal">
+      <div class="hero-photo">
+        <img src="https://images.unsplash.com/photo-1556656793-08538906a9f8?auto=format&fit=crop&w=1000&q=80" alt="Inside VOLT mobile store with phones on display" loading="eager" onerror="this.parentNode.classList.add('ph');this.remove()">
+      </div>
+      <div class="float-chip chip-a"><span class="dot">✓</span><span>Genuine bills<small>&amp; brand warranty</small></span></div>
+      <div class="float-chip chip-b"><span class="dot">↺</span><span>Best exchange<small>value in Kochi</small></span></div>
+    </div>
+  </div>
+
+  <!-- LED TICKER (signature) -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>✦ New arrivals every week <i>✦</i> Best exchange value in Kochi <i>✦</i> Genuine bills &amp; warranty <i>✦</i> Easy EMI assistance <i>✦</i> Free screen guard &amp; setup <i>✦</i> Walk-in repairs <i>✦</i></span>
+      <span>✦ New arrivals every week <i>✦</i> Best exchange value in Kochi <i>✦</i> Genuine bills &amp; warranty <i>✦</i> Easy EMI assistance <i>✦</i> Free screen guard &amp; setup <i>✦</i> Walk-in repairs <i>✦</i></span>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="block" id="why">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">Why people choose us</span>
+      <h2 class="display">A phone shop that feels<br>like a friend's advice.</h2>
+      <p>Buying a phone is a big decision. We make it simple, honest and pressure-free — the way a good local shop should.</p>
+    </div>
+    <div class="why-grid">
+      <div class="card reveal"><div class="ic" style="background:var(--violet)">✓</div><h3>100% genuine stock</h3><p>Every device is sealed, original and comes with a proper GST bill and full manufacturer warranty. No grey-market surprises.</p></div>
+      <div class="card reveal"><div class="ic" style="background:var(--coral)">↺</div><h3>Top exchange value</h3><p>Bring your old phone — we give you a fair, on-the-spot price and adjust it straight into your new one.</p></div>
+      <div class="card reveal"><div class="ic" style="background:var(--cyan)">₹</div><h3>Easy EMI guidance</h3><p>No-cost and low-EMI options on cards and Bajaj Finserv. We help with the paperwork right at the counter.</p></div>
+      <div class="card reveal"><div class="ic" style="background:#1FB155">⚙</div><h3>Walk-in repairs</h3><p>Cracked screen, weak battery, charging trouble? Our service desk handles most fixes the same day.</p></div>
+      <div class="card reveal"><div class="ic" style="background:var(--sun);color:var(--ink)">⤓</div><h3>Free data transfer</h3><p>We move your contacts, photos and apps to your new phone and set everything up before you leave.</p></div>
+      <div class="card reveal"><div class="ic" style="background:var(--ink)">🛡</div><h3>After-sales care</h3><p>Got a doubt three months later? Drop in. Real people, same counter, ready to help — no call centres.</p></div>
+    </div>
+
+    <!-- BRANDS -->
+    <div class="brands reveal" style="margin-top:1.4rem">
+      <span class="eyebrow">All your favourite brands, under one roof</span>
+      <h3>Latest launches and trusted classics, in stock and ready to try.</h3>
+      <div class="brand-wall">
+        <span>Apple iPhone</span><span>Samsung Galaxy</span><span>OnePlus</span><span>Xiaomi</span>
+        <span>Vivo</span><span>Oppo</span><span>Realme</span><span>Nothing</span>
+        <span>Google Pixel</span><span>Motorola</span><span>boAt</span><span>JBL</span>
+        <span>Noise</span><span>Apple Watch</span><span>Power banks</span><span>Cases &amp; chargers</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="block" id="gallery" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">Take a look around</span>
+      <h2 class="display">Step inside the store.</h2>
+      <p>Bright, organised and welcoming — inside and out. Here's a peek at where you'll be shopping.</p>
+    </div>
+    <div class="tabs reveal" role="tablist">
+      <button class="tab active" data-filter="all">All</button>
+      <button class="tab" data-filter="inside">Inside</button>
+      <button class="tab" data-filter="outside">Outside</button>
+    </div>
+    <div class="gallery-grid reveal">
+      <div class="g-item g-wide g-tall show" data-cat="inside">
+        <img src="https://images.unsplash.com/photo-1556656793-08538906a9f8?auto=format&fit=crop&w=900&q=80" alt="Phones on display inside VOLT" loading="lazy" onerror="this.parentNode.classList.add('ph');this.remove()">
+        <div class="cap"><span class="pill">Inside</span> Display counter</div>
+      </div>
+      <div class="g-item show" data-cat="inside">
+        <img src="https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?auto=format&fit=crop&w=600&q=80" alt="Smartphone close up" loading="lazy" onerror="this.parentNode.classList.add('ph');this.remove()">
+        <div class="cap"><span class="pill">Inside</span> Try before you buy</div>
+      </div>
+      <div class="g-item show" data-cat="outside">
+        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=600&q=80" alt="VOLT storefront from the street" loading="lazy" onerror="this.parentNode.classList.add('ph');this.remove()">
+        <div class="cap"><span class="pill">Outside</span> Our storefront</div>
+      </div>
+      <div class="g-item g-wide show" data-cat="inside">
+        <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=900&q=80" alt="Audio accessories wall" loading="lazy" onerror="this.parentNode.classList.add('ph');this.remove()">
+        <div class="cap"><span class="pill">Inside</span> Accessories wall</div>
+      </div>
+      <div class="g-item show" data-cat="inside">
+        <img src="https://images.unsplash.com/photo-1512499617640-c74ae3a79d37?auto=format&fit=crop&w=600&q=80" alt="Gadgets and smartwatches" loading="lazy" onerror="this.parentNode.classList.add('ph');this.remove()">
+        <div class="cap"><span class="pill">Inside</span> Wearables corner</div>
+      </div>
+      <div class="g-item show" data-cat="outside">
+        <img src="https://images.unsplash.com/photo-1604719312566-8912e9227c6a?auto=format&fit=crop&w=600&q=80" alt="Shopfront signage at night" loading="lazy" onerror="this.parentNode.classList.add('ph');this.remove()">
+        <div class="cap"><span class="pill">Outside</span> Evening lights</div>
+      </div>
+      <div class="g-item g-wide show" data-cat="inside">
+        <img src="https://images.unsplash.com/photo-1573739022854-abceaeb585dc?auto=format&fit=crop&w=900&q=80" alt="Customer at the service counter" loading="lazy" onerror="this.parentNode.classList.add('ph');this.remove()">
+        <div class="cap"><span class="pill">Inside</span> Service &amp; repair desk</div>
+      </div>
+      <div class="g-item show" data-cat="outside">
+        <img src="https://images.unsplash.com/photo-1567581935884-3349723552ca?auto=format&fit=crop&w=600&q=80" alt="Street view near the shop" loading="lazy" onerror="this.parentNode.classList.add('ph');this.remove()">
+        <div class="cap"><span class="pill">Outside</span> Easy to find</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="block" id="services">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">More than just selling phones</span>
+      <h2 class="display">Everything your gadget needs.</h2>
+      <p>From the day you buy to long after — we're the one counter you keep coming back to.</p>
+    </div>
+    <div class="serv-grid">
+      <div class="serv reveal"><span class="num">01</span><div><h3>New phones &amp; tablets</h3><p>The newest iPhone, Galaxy, OnePlus, Pixel and budget favourites — all out of the box for you to try.</p></div></div>
+      <div class="serv reveal"><span class="num">02</span><div><h3>Accessories &amp; audio</h3><p>Cases, tempered glass, fast chargers, power banks, earbuds and smartwatches from brands you know.</p></div></div>
+      <div class="serv reveal"><span class="num">03</span><div><h3>Screen &amp; battery repair</h3><p>Genuine parts, transparent pricing and most repairs finished the same day at our service desk.</p></div></div>
+      <div class="serv reveal"><span class="num">04</span><div><h3>Exchange &amp; buy-back</h3><p>Trade in your old device for instant value off your new one. Fair quotes, no haggling games.</p></div></div>
+      <div class="serv reveal"><span class="num">05</span><div><h3>EMI &amp; finance help</h3><p>No-cost EMI on leading cards and Bajaj Finserv, with all paperwork sorted at the counter.</p></div></div>
+      <div class="serv reveal"><span class="num">06</span><div><h3>Setup &amp; data transfer</h3><p>We transfer your data, install your apps and set up your new phone before you walk out.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section class="block" id="visit" style="background:#fff;border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">Come say hello</span>
+      <h2 class="display">Find us on MG Road.</h2>
+      <p>Right in the heart of Kochi's shopping district, with easy parking nearby. Walk in any day — we'd love to help.</p>
+    </div>
+
+    <div class="visit-grid">
+      <div class="visit-card reveal">
+        <span class="eyebrow">Store details</span>
+        <h2>VOLT Mobiles &amp; Gadgets</h2>
+        <div class="info-row">
+          <span class="ic" style="background:var(--violet)">📍</span>
+          <div><b>Address</b><span>1st Floor, Crescent Plaza, MG Road, Ravipuram, Kochi, Kerala 682016</span></div>
+        </div>
+        <div class="info-row">
+          <span class="ic" style="background:#1FB155">📞</span>
+          <div><b>Phone &amp; WhatsApp</b><span>+91 98470 12345</span></div>
+        </div>
+        <div class="info-row">
+          <span class="ic" style="background:var(--coral)">✉</span>
+          <div><b>Email</b><span>hello@voltmobiles.in</span></div>
+        </div>
+        <div class="info-row">
+          <span class="ic" style="background:var(--cyan)">🕒</span>
+          <div><b>Opening hours</b>
+            <span class="hours">
+              Mon – Sat &nbsp;·&nbsp; 9:30 AM – 8:30 PM<br>
+              Sunday &nbsp;·&nbsp; 10:30 AM – 6:00 PM
+            </span>
+          </div>
+        </div>
+        <div class="visit-actions">
+          <a class="btn btn-wa" href="https://wa.me/919847012345?text=Hi%20VOLT%2C%20I%27d%20like%20to%20visit%20the%20store" target="_blank" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 0 1 8.413 3.488 11.824 11.824 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 0 0 1.51 5.26l-.999 3.648 3.978-1.607z"/></svg>
+            WhatsApp
+          </a>
+          <a class="btn btn-grad" href="tel:+919847012345">Call now</a>
+          <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=MG+Road+Ravipuram+Kochi" target="_blank" rel="noopener">Open in Maps</a>
+        </div>
+      </div>
+
+      <div class="map-card reveal">
+        <iframe
+          title="VOLT Mobiles location on the map"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=MG%20Road%20Ravipuram%20Kochi%20Kerala&output=embed">
+        </iframe>
+      </div>
+    </div>
+
+    <!-- SOCIAL CTA -->
+    <div class="social reveal">
+      <div>
+        <h3>Stay in the loop</h3>
+        <p>New launches, festive offers and exchange deals — follow VOLT on your favourite app.</p>
+      </div>
+      <div class="social-links">
+        <a href="https://wa.me/919847012345" target="_blank" rel="noopener" aria-label="WhatsApp">
+          <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 0 1 8.413 3.488 11.824 11.824 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 0 0 1.51 5.26l-.999 3.648 3.978-1.607z"/></svg>
+        </a>
+        <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.86s0 3.59-.07 4.86c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.9.07s-3.63 0-4.9-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.21 15.6 2.2 15.2 2.2 12s0-3.59.07-4.86c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.4 2.21 8.8 2.2 12 2.2m0-2.2C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.79.3-1.46.72-2.12 1.38C1.36 2.67.94 3.34.63 4.14.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.3.8.72 1.47 1.38 2.13.66.66 1.33 1.08 2.12 1.38.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56.8-.3 1.47-.72 2.13-1.38.66-.66 1.08-1.33 1.38-2.13.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91-.3-.8-.72-1.47-1.38-2.13a5.9 5.9 0 0 0-2.13-1.38c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0zm0 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84zm0 10.16A4 4 0 1 1 16 12a4 4 0 0 1-4 4zm6.4-11.85a1.44 1.44 0 1 0 1.44 1.44 1.44 1.44 0 0 0-1.44-1.44z"/></svg>
+        </a>
+        <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook">
+          <svg viewBox="0 0 24 24"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.69.24 2.69.24v2.97h-1.52c-1.49 0-1.96.93-1.96 1.89v2.25h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07z"/></svg>
+        </a>
+        <a href="https://youtube.com" target="_blank" rel="noopener" aria-label="YouTube">
+          <svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.12-2.13C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.52A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.12 2.13c1.88.52 9.38.52 9.38.52s7.5 0 9.38-.52a3 3 0 0 0 2.12-2.13A31.3 31.3 0 0 0 24 12a31.3 31.3 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg>
+        </a>
+        <a href="https://maps.google.com" target="_blank" rel="noopener" aria-label="Google Maps">
+          <svg viewBox="0 0 24 24"><path d="M12 2C7.8 2 4.4 5.4 4.4 9.6c0 5.1 6.3 11.6 6.6 11.9.5.5 1.3.5 1.8 0 .3-.3 6.6-6.8 6.6-11.9C19.6 5.4 16.2 2 12 2zm0 10.3a2.7 2.7 0 1 1 0-5.4 2.7 2.7 0 0 1 0 5.4z"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="brand"><span class="bolt">⚡</span><span>VOLT<small>MOBILES &amp; GADGETS</small></span></div>
+        <p class="about">Kochi's friendly mobile &amp; gadget store on MG Road since 2009. Genuine products, honest advice and real after-sales care — all in person.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Explore</h4>
+        <a href="#why">Why VOLT</a>
+        <a href="#gallery">Our store</a>
+        <a href="#services">Services</a>
+        <a href="#visit">Visit us</a>
+      </div>
+      <div class="foot-col">
+        <h4>Reach us</h4>
+        <p>Crescent Plaza, MG Road,<br>Ravipuram, Kochi 682016</p>
+        <a href="tel:+919847012345">+91 98470 12345</a>
+        <a href="mailto:hello@voltmobiles.in">hello@voltmobiles.in</a>
+      </div>
+    </div>
+    <div class="credit">
+      <span>© 2026 VOLT Mobiles &amp; Gadgets. All rights reserved. <span style="opacity:.6">· This is a demo website.</span></span>
+      <span class="by">Crafted by <span class="spark">⚡</span> <a href="https://empoweraitech.in" target="_blank" rel="noopener">Empower AI Tech</a></span>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING WHATSAPP -->
+<a class="wa-float" href="https://wa.me/919847012345?text=Hi%20VOLT%2C%20I%27d%20like%20to%20know%20more" target="_blank" rel="noopener" aria-label="Chat with VOLT on WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 0 1 8.413 3.488 11.824 11.824 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 0 0 1.51 5.26l-.999 3.648 3.978-1.607zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+</a>
+
+<script>
+  // Mobile nav
+  const toggle = document.getElementById('navToggle');
+  const links = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => {
+    const open = links.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open);
+  });
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    links.classList.remove('open');
+    toggle.setAttribute('aria-expanded', 'false');
+  }));
+
+  // Gallery filter
+  const tabs = document.querySelectorAll('.tab');
+  const items = document.querySelectorAll('.g-item');
+  tabs.forEach(tab => tab.addEventListener('click', () => {
+    tabs.forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    const f = tab.dataset.filter;
+    items.forEach(it => {
+      const match = f === 'all' || it.dataset.cat === f;
+      it.classList.toggle('show', match);
+    });
+  }));
+
+  // Scroll reveal
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  }, {threshold:0.12});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Fallback gradient styling for any image that fails to load
+  const style = document.createElement('style');
+  style.textContent = '.ph{position:relative}.ph::after{content:"VOLT";position:absolute;inset:0;display:grid;place-items:center;font-family:\"Bricolage Grotesque\",sans-serif;font-weight:800;font-size:1.6rem;color:rgba(255,255,255,.85);letter-spacing:.1em}';
+  document.head.appendChild(style);
+</script>
+</body>
+</html>
